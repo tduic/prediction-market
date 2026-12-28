@@ -236,7 +236,6 @@ class TestRateLimits:
         monkeypatch.setattr("execution.market_data.asyncio.sleep", _fake_sleep)
         await _seed(db, "kal_KXTEST-1", "kalshi", "KXTEST-1")
         md, _ = _live(lambda r: httpx.Response(429, headers={"Retry-After": "1.5"}))
-        before = md._kalshi_next_at
         assert await md.fee_params(db, "kal_KXTEST-1") is None
         # Shared backoff recorded even on the final 429, capped below the
         # tick-path deadline.
