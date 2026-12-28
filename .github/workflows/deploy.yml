@@ -63,6 +63,7 @@ jobs:
             --exclude='*.pem' \
             --exclude='*.key' \
             --exclude='*-key.json' \
+            --exclude='gha-creds-*.json' \
             --exclude='node_modules' \
             --exclude='venv' \
             --exclude='__pycache__' \
